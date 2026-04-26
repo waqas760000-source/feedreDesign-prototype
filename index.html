@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FeedRedesign - High-Fidelity Prototype</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top navbar-custom" aria-label="Main Navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#" onclick="showView('home')" aria-label="FeedRedesign Home">
+        <i class="bi bi-layers-fill text-primary" aria-hidden="true"></i> FeedRedesign
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="d-none d-lg-flex flex-grow-1 justify-content-center" role="navigation">
+        <ul class="navbar-nav gap-2">
+          <li class="nav-item">
+            <a class="nav-link active" href="#" onclick="showView('home')" id="nav-home" aria-label="Home Feed">
+              <i class="bi bi-house-door-fill fs-5" aria-hidden="true"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="showView('profile')" id="nav-profile" aria-label="User Profile">
+              <i class="bi bi-person-fill fs-5" aria-hidden="true"></i> Profile
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="showView('notifications')" id="nav-notifications" aria-label="Notifications">
+              <i class="bi bi-bell-fill fs-5" aria-hidden="true"></i>
+              <span class="badge bg-danger rounded-pill notification-badge" style="font-size: 0.6rem;">3</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="showView('settings')" id="nav-settings" aria-label="Settings">
+              <i class="bi bi-gear-fill fs-5" aria-hidden="true"></i> Settings
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <div class="search-wrapper d-none d-md-block">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input class="form-control search-box" type="search" placeholder="Search friends, posts..." aria-label="Search">
+        </div>
+        <button id="darkModeBtn" class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" aria-label="Toggle Dark Mode">
+          <i class="bi bi-moon-fill" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Bottom Nav -->
+  <div class="mobile-bottom-nav d-lg-none" role="navigation" aria-label="Mobile Navigation">
+    <div class="mobile-nav-item active" onclick="showView('home')" id="mob-nav-home" aria-label="Home">
+      <i class="bi bi-house-door-fill" aria-hidden="true"></i>
+    </div>
+    <div class="mobile-nav-item" onclick="showView('profile')" id="mob-nav-profile" aria-label="Profile">
+      <i class="bi bi-person-fill" aria-hidden="true"></i>
+    </div>
+    <div class="mobile-nav-item" onclick="showView('messages')" id="mob-nav-messages" aria-label="Messages">
+      <i class="bi bi-chat-fill" aria-hidden="true"></i>
+    </div>
+    <div class="mobile-nav-item" onclick="showView('notifications')" id="mob-nav-notifications" aria-label="Notifications">
+      <i class="bi bi-bell-fill" aria-hidden="true"></i>
+    </div>
+    <div class="mobile-nav-item" onclick="showView('settings')" id="mob-nav-settings" aria-label="Settings">
+      <i class="bi bi-list" aria-hidden="true"></i>
+    </div>
+  </div>
+
+  <div class="container my-4">
+    <div class="row">
+
+      <!-- Left Sidebar -->
+      <div class="col-lg-3 d-none d-lg-block">
+        <div class="premium-card sticky-top" style="top: 100px;">
+          <div class="p-3 border-bottom border-light">
+            <div class="d-flex align-items-center gap-3">
+              <div class="avatar-wrapper">
+                <img src="assets/avatar_ali.png" alt="Profile avatar of Ali Ahmed" class="avatar">
+                <div class="status-indicator" aria-hidden="true"></div>
+              </div>
+              <div class="user-info">
+                <h6>Ali Ahmed</h6>
+                <small>@aliahmed</small>
+              </div>
+            </div>
+          </div>
+          
+          <div class="p-3">
+            <h6 class="section-title">Feed Controls</h6>
+            <select id="feedFilter" class="form-select form-select-custom mb-3" aria-label="Filter Feed">
+              <option value="all">All Posts</option>
+              <option value="friends">Friends First</option>
+              <option value="recent">Most Recent</option>
+            </select>
+            
+            <button id="hideAdsToggle" class="btn btn-outline-primary w-100 mb-4 rounded-pill fw-medium d-flex align-items-center justify-content-center gap-2" aria-label="Toggle Sponsored Content Visibility">
+              <i class="bi bi-eye-slash" aria-hidden="true"></i> Hide Ads
+            </button>
+            
+            <ul class="sidebar-menu" role="menu">
+              <li class="sidebar-item active" onclick="showView('home')" role="menuitem" tabindex="0">
+                <i class="bi bi-house" aria-hidden="true"></i> News Feed
+              </li>
+              <li class="sidebar-item" onclick="showView('profile')" role="menuitem" tabindex="0">
+                <i class="bi bi-person" aria-hidden="true"></i> Friends
+              </li>
+              <li class="sidebar-item" onclick="showView('saved')" role="menuitem" tabindex="0">
+                <i class="bi bi-collection" aria-hidden="true"></i> Saved Posts
+              </li>
+              <li class="sidebar-item" onclick="showView('messages')" role="menuitem" tabindex="0">
+                <i class="bi bi-chat-dots" aria-hidden="true"></i> Messages
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content Area -->
+      <div class="col-lg-6 col-md-12" id="main-content" role="main">
+        
+        <!-- ================= HOME VIEW ================= -->
+        <div id="view-home">
+          <!-- Create Post -->
+          <div class="premium-card create-post">
+            <div class="p-3 d-flex gap-3">
+              <img src="assets/avatar_ali.png" class="avatar avatar-sm" alt="Ali">
+              <div class="flex-grow-1">
+                <textarea id="createPostInput" class="form-control" rows="2" placeholder="What's on your mind, Ali?" aria-label="Write a post"></textarea>
+                <div class="text-end text-muted mt-1" style="font-size: 0.75rem;"><span id="charCounter">280</span> characters remaining</div>
+                <div class="d-flex justify-content-between align-items-center mt-2">
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-light btn-sm rounded-pill text-primary" aria-label="Add Photo"><i class="bi bi-image" aria-hidden="true"></i> Photo</button>
+                    <button class="btn btn-light btn-sm rounded-pill text-success" aria-label="Add Location"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Location</button>
+                  </div>
+                  <button class="btn btn-primary-custom" onclick="submitPost()">Post</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h6 class="section-title mt-4 px-2">New From Friends</h6>
+
+          <!-- Feed Container for LocalStorage integration -->
+          <div id="homeFeedArea">
+            <!-- Friend Post 1 -->
+            <div class="premium-card post friend-post" id="post-1">
+              <div class="card-header-custom justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="avatar-wrapper">
+                    <img src="assets/avatar_sarah.png" alt="Sarah Khan" class="avatar avatar-sm">
+                    <div class="status-indicator"></div>
+                  </div>
+                  <div class="user-info">
+                    <h6 class="mb-0">Sarah Khan</h6>
+                    <small class="text-muted">2 hours ago • <i class="bi bi-globe-americas"></i></small>
+                  </div>
+                </div>
+                <div class="dropdown">
+                  <button class="btn btn-light btn-sm rounded-circle" data-bs-toggle="dropdown" aria-label="Post Options"><i class="bi bi-three-dots"></i></button>
+                  <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                    <li><a class="dropdown-item" href="#" onclick="savePostToStorage(1)"><i class="bi bi-bookmark me-2"></i> Save Post</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="#" onclick="this.closest('.post').style.display='none'"><i class="bi bi-x-circle me-2"></i> Hide Post</a></li>
+                  </ul>
+                </div>
+              </div>
+              
+              <div class="post-content">
+                <p>Just returned from an amazing trip to the Amalfi Coast! The sunsets here are absolutely breathtaking. Highly recommend visiting if you ever get the chance. 🌅✈️🍝</p>
+              </div>
+              <img src="assets/post_italy.png" alt="Amalfi Coast Sunset" class="post-image">
+              
+              <div class="px-3 py-2 border-bottom border-light d-flex justify-content-between text-muted small">
+                <span><i class="bi bi-heart-fill text-danger"></i> <span class="like-count">124</span></span>
+                <span><span class="comment-count">12</span> Comments • 4 Shares</span>
+              </div>
+              
+              <div class="post-actions">
+                <button class="btn-action like-btn" data-post-id="1" aria-label="Like Post">
+                  <i class="bi bi-heart"></i> Like
+                </button>
+                <button class="btn-action comment-btn" aria-label="Comment">
+                  <i class="bi bi-chat"></i> Comment
+                </button>
+                <button class="btn-action" data-bs-toggle="modal" data-bs-target="#shareModal" aria-label="Share">
+                  <i class="bi bi-share"></i> Share
+                </button>
+              </div>
+              
+              <div class="comment-section p-3 bg-light" style="display: none;">
+                <div class="d-flex gap-2">
+                  <img src="assets/avatar_ali.png" class="avatar avatar-sm" alt="You">
+                  <div class="input-group">
+                    <input type="text" class="form-control rounded-pill comment-input" placeholder="Write a comment..." aria-label="Write a comment">
+                    <button class="btn btn-primary rounded-pill ms-2 submit-comment" aria-label="Send Comment"><i class="bi bi-send-fill"></i></button>
+                  </div>
+                </div>
+                <div class="comments-list mt-3"></div>
+              </div>
+            </div>
+
+            <!-- Sponsored Post -->
+            <div class="premium-card post ad-post" id="ad-1">
+              <div class="card-header-custom justify-content-between pb-2">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="ad-badge"><i class="bi bi-megaphone-fill"></i> Sponsored</span>
+                </div>
+                <button class="btn btn-light btn-sm rounded-circle hideAd" title="Hide Ad" aria-label="Hide Advertisement">
+                  <i class="bi bi-x-lg text-danger"></i>
+                </button>
+              </div>
+              <div class="px-3 pb-2">
+                <h6 class="fw-bold mb-1 mt-2">Global Travel Deals</h6>
+                <p class="small text-muted mb-2">Book discounted flights to tropical destinations today! Limited time offer.</p>
+              </div>
+              <img src="assets/ad_travel.png" alt="Travel Deals Airplane" class="post-image" style="max-height: 250px;">
+              <div class="post-actions">
+                <button class="btn btn-primary w-100 rounded-pill fw-bold" onclick="showToast('Redirecting to Global Travel...')">Learn More</button>
+              </div>
+            </div>
+
+            <h6 class="section-title mt-4 px-2">Earlier Posts</h6>
+
+            <!-- Regular Post -->
+            <div class="premium-card post regular-post" id="post-2">
+              <div class="card-header-custom justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="avatar-wrapper">
+                    <div class="avatar avatar-sm bg-primary text-white d-flex align-items-center justify-content-center">
+                      <i class="bi bi-people-fill"></i>
+                    </div>
+                  </div>
+                  <div class="user-info">
+                    <h6 class="mb-0">Local Community Group</h6>
+                    <small class="text-muted">Yesterday at 4:30 PM</small>
+                  </div>
+                </div>
+                <div class="dropdown">
+                  <button class="btn btn-light btn-sm rounded-circle" data-bs-toggle="dropdown" aria-label="Post Options"><i class="bi bi-three-dots"></i></button>
+                  <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                    <li><a class="dropdown-item" href="#" onclick="savePostToStorage(2)"><i class="bi bi-bookmark me-2"></i> Save Post</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="post-content">
+                <p>Reminder: The community park cleanup is happening this weekend! Don't forget to bring gloves. 🌳🥤</p>
+              </div>
+              <div class="post-actions">
+                <button class="btn-action like-btn" data-post-id="2" aria-label="Like Post"><i class="bi bi-heart"></i> Like</button>
+                <button class="btn-action comment-btn" aria-label="Comment"><i class="bi bi-chat"></i> Comment</button>
+              </div>
+              
+               <div class="comment-section p-3 bg-light" style="display: none;">
+                <div class="d-flex gap-2">
+                  <img src="assets/avatar_ali.png" class="avatar avatar-sm" alt="You">
+                  <div class="input-group">
+                    <input type="text" class="form-control rounded-pill comment-input" placeholder="Write a comment...">
+                    <button class="btn btn-primary rounded-pill ms-2 submit-comment"><i class="bi bi-send-fill"></i></button>
+                  </div>
+                </div>
+                <div class="comments-list mt-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= SAVED POSTS VIEW ================= -->
+        <div id="view-saved" style="display: none;">
+          <h4 class="fw-bold mb-4 px-2 d-flex align-items-center gap-2"><i class="bi bi-bookmark-fill text-primary"></i> Saved Posts</h4>
+          <div id="savedPostsArea">
+            <div class="alert alert-secondary border-0 text-center py-5 rounded-4">
+              <i class="bi bi-collection fs-1 text-muted d-block mb-3"></i>
+              <h5>No Saved Posts Yet</h5>
+              <p class="text-muted">When you save posts, they will appear here.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= MESSAGES VIEW ================= -->
+        <div id="view-messages" style="display: none;">
+          <h4 class="fw-bold mb-4 px-2 d-flex align-items-center gap-2"><i class="bi bi-chat-dots-fill text-primary"></i> Messages</h4>
+          
+          <div class="premium-card p-0" id="chatList">
+            <div class="chat-list-item" onclick="openChat('Sarah Khan', 'assets/avatar_sarah.png')" tabindex="0" aria-label="Open chat with Sarah Khan">
+              <img src="assets/avatar_sarah.png" class="avatar" alt="Sarah">
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between">
+                  <h6 class="mb-1 fw-bold">Sarah Khan</h6>
+                  <small class="text-primary fw-bold">12:30 PM</small>
+                </div>
+                <p class="mb-0 text-muted small fw-bold">Did you see those Italy photos?</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Chat Window (Hidden initially) -->
+          <div class="premium-card p-0 d-none" id="activeChat">
+            <div class="card-header-custom bg-light">
+              <button class="btn btn-light btn-sm me-2 rounded-circle" onclick="closeChat()" aria-label="Back to messages"><i class="bi bi-arrow-left"></i></button>
+              <img id="chatAvatar" src="" class="avatar avatar-sm me-2" alt="Avatar">
+              <h6 class="mb-0" id="chatName">Name</h6>
+            </div>
+            <div class="p-3" id="chatHistory" style="height: 300px; overflow-y: auto;">
+              <div class="chat-bubble">Hey! How are you?</div>
+              <div class="chat-bubble sent">I'm good, just checking out the new feed design!</div>
+              <div class="chat-bubble">It looks great right? So clean.</div>
+            </div>
+            <div class="p-3 border-top border-light d-flex gap-2 bg-light">
+              <input type="text" id="chatInput" class="form-control rounded-pill" placeholder="Type a message..." aria-label="Message Input">
+              <button class="btn btn-primary rounded-pill" onclick="sendMessage()" aria-label="Send Message"><i class="bi bi-send-fill"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PROFILE VIEW ================= -->
+        <div id="view-profile" style="display: none;">
+          <div class="premium-card text-center pb-4">
+            <div style="height: 150px; background: linear-gradient(135deg, #1877F2, #00C6FF);"></div>
+            <img src="assets/avatar_ali.png" alt="Ali Ahmed" class="avatar" style="width: 120px; height: 120px; border-width: 4px; margin-top: -60px;">
+            <h4 class="mt-3 fw-bold">Ali Ahmed</h4>
+            <p class="text-muted">Software Engineer & UI/UX Enthusiast</p>
+            <div class="d-flex justify-content-center gap-2 mt-3">
+              <button class="btn btn-primary-custom rounded-pill px-4"><i class="bi bi-plus"></i> Add to Story</button>
+              <button class="btn btn-light rounded-pill px-4"><i class="bi bi-pencil"></i> Edit Profile</button>
+            </div>
+          </div>
+          
+          <h6 class="section-title mt-4 px-2">Your Posts</h6>
+          <div id="userPostsArea">
+            <div class="alert alert-info border-0 shadow-sm rounded-4 text-center py-4" id="emptyProfileMsg">
+              You haven't posted anything recently.
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= NOTIFICATIONS VIEW ================= -->
+        <div id="view-notifications" style="display: none;">
+          <div class="premium-card p-0">
+            <div class="p-3 border-bottom border-light d-flex justify-content-between align-items-center">
+              <h5 class="mb-0 fw-bold">Notifications</h5>
+              <button class="btn btn-light btn-sm rounded-pill" onclick="markAllRead()" aria-label="Mark all as read">Mark all as read</button>
+            </div>
+            
+            <div class="list-group list-group-flush border-0 rounded-bottom-4" id="notificationsList">
+              <a href="#" class="list-group-item list-group-item-action p-3 bg-light border-0 unread-notif" onclick="this.classList.remove('bg-light', 'unread-notif')">
+                <div class="d-flex gap-3">
+                  <div class="position-relative">
+                    <img src="assets/avatar_sarah.png" class="avatar avatar-sm" alt="Sarah">
+                    <span class="position-absolute bottom-0 end-0 bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 18px; height: 18px; font-size: 10px; border: 2px solid #fff;">
+                      <i class="bi bi-heart-fill"></i>
+                    </span>
+                  </div>
+                  <div>
+                    <p class="mb-1"><strong>Sarah Khan</strong> liked your comment.</p>
+                    <small class="text-primary fw-bold">2 hours ago</small>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= SETTINGS VIEW ================= -->
+        <div id="view-settings" style="display: none;">
+          <h4 class="fw-bold mb-4 px-2">Feed Preferences & Settings</h4>
+          
+          <div class="premium-card p-3 mb-3">
+            <h6 class="fw-bold mb-3 d-flex align-items-center gap-2"><i class="bi bi-sliders text-primary"></i> Content Preferences</h6>
+            
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input" type="checkbox" id="prefFriends" checked onchange="showToast('Preferences Updated')">
+              <label class="form-check-label ms-2" for="prefFriends">
+                <strong>Prioritize Friends</strong><br>
+                <small class="text-muted">Show posts from friends before pages or groups.</small>
+              </label>
+            </div>
+            
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input" type="checkbox" id="prefAds" checked onchange="showToast('Preferences Updated')">
+              <label class="form-check-label ms-2" for="prefAds">
+                <strong>Group Sponsored Content</strong><br>
+                <small class="text-muted">Keep ads clearly separated from friend posts.</small>
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Sidebar (Desktop only) -->
+      <div class="col-lg-3 d-none d-md-block">
+        <div class="premium-card sticky-top" style="top: 100px;">
+          <div class="p-3">
+            <h6 class="section-title">Trending Now</h6>
+            <div class="mb-3 hover-bg p-2 rounded" style="cursor:pointer;">
+              <small class="text-muted d-block">Technology • Trending</small>
+              <strong class="text-primary d-block">#WebDesign2026</strong>
+              <small class="text-muted">12.5K posts</small>
+            </div>
+            <hr class="border-light my-4">
+            <h6 class="section-title">Contacts</h6>
+            <ul class="list-unstyled mb-0">
+              <li class="d-flex align-items-center gap-3 mb-3 p-2 rounded hover-bg" style="cursor:pointer;" onclick="openChat('Sarah Khan', 'assets/avatar_sarah.png')">
+                <div class="avatar-wrapper"><img src="assets/avatar_sarah.png" class="avatar avatar-sm" alt="Sarah"><div class="status-indicator"></div></div>
+                <span class="fw-medium">Sarah Khan</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    
+    <footer class="academic-footer" role="contentinfo">
+      <p class="mb-1">Prototype built using HTML5, CSS3, JavaScript, Bootstrap 5 and Bootstrap Icons.</p>
+      <p class="mb-0">Designed for academic evaluation focusing on high-fidelity user interaction and accessibility.</p>
+    </footer>
+  </div>
+
+  <!-- Share Modal -->
+  <div class="modal fade" id="shareModal" tabindex="-1" aria-hidden="true" aria-label="Share options">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius: 16px;">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold">Share Post</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center pb-4">
+          <div class="d-flex justify-content-around mt-3">
+            <div class="share-option" onclick="confirmShare()" tabindex="0" role="button">
+              <div class="avatar bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-pencil-square fs-5"></i></div>
+              <small class="fw-bold">Share to Feed</small>
+            </div>
+            <div class="share-option" onclick="confirmShare()" tabindex="0" role="button">
+              <div class="avatar bg-info text-white d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-send-fill fs-5"></i></div>
+              <small class="fw-bold">Send Message</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete/Hide Modal -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content" style="border-radius: 16px;">
+        <div class="modal-body text-center p-4">
+          <i class="bi bi-exclamation-circle text-warning mb-3" style="font-size: 3rem;"></i>
+          <h5 class="fw-bold mb-3">Hide this post?</h5>
+          <p class="text-muted small">You won't see this post in your feed anymore.</p>
+          <div class="d-flex gap-2 mt-4">
+            <button class="btn btn-light w-50 rounded-pill fw-bold" data-bs-dismiss="modal">Cancel</button>
+            <button class="btn btn-danger w-50 rounded-pill fw-bold" onclick="confirmHidePost()">Hide Post</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="margin-bottom: 60px; z-index: 2000;">
+    <div id="systemToast" class="toast align-items-center text-white bg-dark border-0 shadow" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body fw-medium" id="toastMessage">Action successful.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
